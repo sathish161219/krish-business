@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Krish Techmart — Online Store</title>
+  <meta name="description" content="Krish Techmart - Mobile Accessories, Clothing, Electronics, Toys" />
+  <meta name="author" content="Krish Techmart" />
+  <style>
+    /* ---------- Theme: Royal Blue + Silver ---------- */
+    :root{
+      --royal: #133f8a;   /* main color */
+      --royal-2:#1b57b3;
+      --silver:#c9cdd1;
+      --bg:#f6f8fb;
+      --text:#121317;
+      --muted:#6b7280;
+      --radius:12px;
+    }
+    /* ---------- Base ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:0 18px}
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit}
+
+    /* ---------- Header ---------- */
+    .site-header{background:#fff;border-bottom:1px solid #e6e9ee;position:sticky;top:0;z-index:50}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand h1{margin:0;font-size:20px}
+    .brand .accent{color:var(--royal);letter-spacing:0.6px}
+    .main-nav{display:flex;align-items:center;gap:12px}
+    .main-nav a{color:var(--muted);padding:8px;border-radius:8px}
+    .main-nav a:hover{background:#f2f6fb;color:var(--royal)}
+    .btn{
+      background:var(--royal);
+      color:#fff;
+      border:none;
+      padding:8px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      box-shadow:0 6px 16px rgba(19,63,138,0.08);
+    }
+    .btn.outline{background:transparent;border:1px solid var(--royal);color:var(--royal)}
+    .btn.small{padding:6px 8px;font-size:13px}
+    .btn.large{padding:12px 18px;font-size:16px;border-radius:14px}
+
+    /* ---------- Hero / Banner ---------- */
+    .hero{padding:48px 0;background:linear-gradient(180deg, rgba(19,63,138,0.06), transparent)}
+    .hero-inner{display:flex;align-items:center;gap:24px}
+    .hero-copy h2{margin:0 0 8px 0;font-size:28px}
+    .hero-copy p{margin:0 0 18px;color:var(--muted)}
+    .hero-art{margin-left:auto}
+    .badge{background:var(--silver);padding:18px 24px;border-radius:16px;box-shadow:0 8px 24px rgba(19,63,138,0.08);color:var(--royal);font-weight:700}
+
+    /* ---------- Sections ---------- */
+    .section{padding:36px 0}
+    .section-title{margin:0 0 18px 0;font-size:20px}
+    .muted{color:var(--muted);font-size:13px}
+
+    /* ---------- Product Grid ---------- */
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 18px rgba(16,24,40,0.04);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover}
+    .card-body{padding:12px}
+    .card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+    .price{font-weight:700}
+
+    /* ---------- Contact Form ---------- */
+    .contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #e6e9ee;margin-bottom:10px;font-size:14px}
+    .form-row{display:flex;gap:10px}
+    .form-row input{flex:1}
+
+    /* ---------- Footer ---------- */
+    .site-footer{padding:14px 0;text-align:center;color:var(--muted);font-size:14px}
+
+    /* ---------- Modals ---------- */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,12,16,0.35);z-index:60}
+    .modal.hidden{display:none}
+    .modal-content{background:#fff;border-radius:12px;padding:18px;width:95%;max-width:720px;position:relative}
+    .modal .close{position:absolute;top:10px;right:10px;border:none;background:transparent;font-size:18px;cursor:pointer}
+    .cart-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eef2f7}
+    .cart-row .left{max-width:70%}
+    .cart-total{margin-top:12px;font-size:18px}
+    .modal-actions{display:flex;gap:10px;margin-top:12px}
+
+    /* ---------- Small screens ---------- */
+    @media (max-width:780px){
+      .hero-inner{flex-direction:column;align-items:flex-start}
+      .main-nav{display:none}
+    }
+    /* ---------- Tiny helper ---------- */
+    .hint{color:var(--muted);font-size:12px}
+    pre{white-space:pre-wrap;background:#f6f8fb;padding:12px;border-radius:8px;border:1px solid #eef2f7}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Krish <span class="accent">Techmart</span></h1>
+        <div class="muted" style="font-size:12px">Mobile Accessories · Clothing · Electronics · Toys</div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button id="cart-btn" class="btn small" title="Open cart">Cart (<span id="cart-count">0</span>)</button>
+        <button id="login-btn" class="btn small">Login / Register</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h2>Your one-stop shop for accessories & gadgets</h2>
+          <p>Quality products — fair prices. Free shipping on orders over AED 199.</p>
+          <a href="#products" class="btn large">Shop Now</a>
+        </div>
+        <div class="hero-art">
+          <div class="badge">Royal Blue & Silver</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="section">
+      <div class="container">
+        <h3 class="section-title">Featured Products</h3>
+        <div id="product-grid" class="product-grid" aria-live="polite">
+          <!-- Products inserted by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section about">
+      <div class="container">
+        <h3 class="section-title">About Krish Techmart</h3>
+        <p>Krish Techmart sells mobile accessories, clothing, electronics and toys with focus on value and trust. Founded by a small team passionate about tech and customer service. We offer easy returns and local support.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <div class="container">
+        <h3 class="section-title">Contact Us</h3>
+        <form id="contact-form" class="contact-form" onsubmit="handleContact(event)">
+          <div class="form-row">
+            <input type="text" id="name" placeholder="Your name" required />
+            <input type="email" id="email" placeholder="Email" required />
+          </div>
+          <textarea id="message" placeholder="How can we help?" rows="5" required></textarea>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button type="submit" class="btn">Send Message</button>
+            <small class="hint">This demo uses a mailto fallback. Replace with backend when ready.</small>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Krish Techmart — All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- CART MODAL -->
+  <div id="cart-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="modal-content">
+      <button class="close" onclick="toggleCart()">✕</button>
+      <h3 id="cart-title">Your Cart</h3>
+      <div id="cart-items" style="max-height:300px;overflow:auto"></div>
+      <div class="cart-total"><strong>Total:</strong> AED <span id="cart-total">0.00</span></div>
+      <div class="modal-actions">
+        <button class="btn" onclick="checkout()">Checkout</button>
+        <button class="btn outline" onclick="clearCart()">Clear Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal-content">
+      <button class="close" onclick="toggleAuth()">✕</button>
+      <h3 id="auth-title">Login</h3>
+      <form id="auth-form" onsubmit="handleAuth(event)">
+        <input type="email" id="auth-email" placeholder="Email" required />
+        <input type="password" id="auth-password" placeholder="Password" required />
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button type="submit" class="btn">Submit</button>
+          <button type="button" class="btn outline" onclick="switchAuth()">Switch to Register</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="checkout-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="modal-content">
+      <button class="close" onclick="closeCheckout()">✕</button>
+      <h3 id="checkout-title">Order placed</h3>
+      <p>Thank you for your order! This demo stores the order locally — integrate a backend to process payments.</p>
+      <pre id="order-summary"></pre>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button class="btn" onclick="closeCheckout()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*****************************************************************
+     * Krish Techmart - Single-file demo
+     * - All JS is inside this file (simple)
+     * - To replace images: create an "images/" folder and put files there,
+     *   then update the PRODUCT objects below (see REPLACE IMAGE comments).
+     *****************************************************************/
+
+    // ---------- Sample products ----------
+    // REPLACE IMAGE: change img values to "images/yourfile.jpg" after adding files to images/
+    const PRODUCTS = [
+      {id:1, title:'Wireless Earbuds', price:99.00, category:'Electronics', img:'https://via.placeholder.com/640x400?text=Earbuds'},
+      {id:2, title:'Phone Case - Blue', price:19.50, category:'Mobile Accessories', img:'https://via.placeholder.com/640x400?text=Phone+Case'},
+      {id:3, title:'Kids Toy Car', price:29.99, category:'Toys', img:'https://via.placeholder.com/640x400?text=Toy+Car'},
+      {id:4, title:'Casual T-Shirt', price:39.00, category:'Clothing', img:'https://via.placeholder.com/640x400?text=T-Shirt'},
+      {id:5, title:'Charging Cable (1m)', price:12.00, category:'Mobile Accessories', img:'https://via.placeholder.com/640x400?text=Cable'},
+      {id:6, title:'Bluetooth Speaker', price:79.99, category:'Electronics', img:'https://via.placeholder.com/640x400?text=Speaker'}
+    ];
+
+    // ---------- Render products ----------
+    const grid = document.getElementById('product-grid');
+    function renderProducts(products = PRODUCTS){
+      grid.innerHTML = products.map(p => `
+        <article class="card" aria-label="${p.title}">
+          <img loading="lazy" src="${p.img}" alt="${p.title}">
+          <div class="card-body">
+            <h4 style="margin:0 0 6px 0">${p.title}</h4>
+            <div class="muted">${p.category}</div>
+            <div class="card-footer">
+              <div class="price">AED ${p.price.toFixed(2)}</div>
+              <div>
+                <button class="btn small" onclick="addToCart(${p.id})" aria-label="Add ${p.title} to cart">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+    renderProducts();
+
+    // ---------- Cart (localStorage) ----------
+    const CART_KEY = 'krish_cart_v1';
+    function getCart(){ return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
+    function saveCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartUI(); }
+
+    function addToCart(id){
+      const cart = getCart();
+      const prod = PRODUCTS.find(p=>p.id===id);
+      if(!prod) return alert('Product not found');
+      const item = cart.find(i=>i.id===id);
+      if(item) item.qty++;
+      else cart.push({id:prod.id, title:prod.title, price:prod.price, qty:1});
+      saveCart(cart);
+      // Friendly UI feedback
+      const c = document.getElementById('cart-count');
+      c.style.transform = 'scale(1.1)';
+      setTimeout(()=> c.style.transform='', 150);
+    }
+
+    function updateCartUI(){
+      const cart = getCart();
+      const count = cart.reduce((s,i)=>s+i.qty,0);
+      document.getElementById('cart-count').innerText = count;
+      const container = document.getElementById('cart-items');
+      container.innerHTML = cart.length ? cart.map(i=>`
+        <div class="cart-row">
+          <div class="left">
+            <strong>${escapeHtml(i.title)}</strong>
+            <div class="muted">AED ${i.price.toFixed(2)} x ${i.qty}</div>
+          </div>
+          <div class="right">
+            <button class="btn small" onclick="changeQty(${i.id}, -1)">-</button>
+            <button class="btn small" onclick="changeQty(${i.id}, 1)">+</button>
+            <button class="btn small outline" onclick="removeItem(${i.id})">Remove</button>
+          </div>
+        </div>
+      `).join('') : '<p>Your cart is empty.</p>';
+      const total = cart.reduce((s,i)=>s + i.price * i.qty,0);
+      document.getElementById('cart-total').innerText = total.toFixed(2);
+    }
+
+    function changeQty(id, delta){
+      const cart = getCart();
+      const item = cart.find(i=>i.id===id);
+      if(!item) return;
+      item.qty += delta;
+      if(item.qty <= 0){
+        const idx = cart.findIndex(i=>i.id===id); cart.splice(idx,1);
+      }
+      saveCart(cart);
+    }
+    function removeItem(id){
+      const cart = getCart().filter(i=>i.id!==id);
+      saveCart(cart);
+    }
+    function clearCart(){
+      if(confirm('Clear cart?')) { localStorage.removeItem(CART_KEY); updateCartUI(); }
+    }
+
+    // ---------- Cart modal ----------
+    function toggleCart(){ document.getElementById('cart-modal').classList.toggle('hidden'); }
+    document.getElementById('cart-btn').addEventListener('click', toggleCart);
+
+    // ---------- Checkout (demo) ----------
+    function checkout(){
+      const cart = getCart();
+      if(!cart.length){ alert('Cart is empty'); return; }
+      // Simple order object
+      const order = {
+        id: Date.now(),
+        date: new Date().toLocaleString(),
+        items: cart,
+        total: cart.reduce((s,i)=>s + i.price * i.qty,0)
+      };
+      // store orders demo
+      const prev = JSON.parse(localStorage.getItem('krish_orders_demo') || '[]');
+      prev.push(order); localStorage.setItem('krish_orders_demo', JSON.stringify(prev));
+      document.getElementById('order-summary').innerText = JSON.stringify(order, null, 2);
+      document.getElementById('checkout-modal').classList.remove('hidden');
+      localStorage.removeItem(CART_KEY);
+      updateCartUI();
+      document.getElementById('cart-modal').classList.add('hidden');
+    }
+    function closeCheckout(){ document.getElementById('checkout-modal').classList.add('hidden'); }
+
+    // ---------- Auth demo (local-only, not secure) ----------
+    let isLogin = true;
+    function toggleAuth(){ document.getElementById('auth-modal').classList.toggle('hidden'); }
+    document.getElementById('login-btn').addEventListener('click', toggleAuth);
+
+    function switchAuth(){ isLogin = !isLogin; document.getElementById('auth-title').innerText = isLogin ? 'Login' : 'Register'; }
+    function handleAuth(e){
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const pw = document.getElementById('auth-password').value;
+      const users = JSON.parse(localStorage.getItem('krish_users') || '{}');
+      if(isLogin){
+        if(users[email] && users[email]===pw){ alert('Logged in as ' + email); toggleAuth(); }
+        else alert('Invalid credentials');
+      } else {
+        if(users[email]) { alert('User exists'); return; }
+        users[email]=pw; localStorage.setItem('krish_users', JSON.stringify(users));
+        alert('Registered — now you can login'); isLogin = true; document.getElementById('auth-title').innerText = 'Login';
+      }
+    }
+
+    // ---------- Contact form (mailto fallback) ----------
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent('Contact from ' + name);
+      const body = encodeURIComponent(message + '\n\nFrom: ' + name + ' <' + email + '>');
+      // change the mailto address to your support address
+      window.location.href = `mailto:you@yourdomain.com?subject=${subject}&body=${body}`;
+    }
+
+    // ---------- Helpers ----------
+    function init(){
+      document.getElementById('year').innerText = new Date().getFullYear();
+      updateCartUI();
+    }
+
+    function escapeHtml(text){
+      return text.replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]); });
+    }
+
+    // initialize
+    init();
+
+    // ---------- OPTIONAL: Search / Filter (small example) ----------
+    // You may add UI to filter categories; left here as a comment for future improvement.
+
+    /**
+     * HOW TO REPLACE THE PLACEHOLDER IMAGES WITH YOUR OWN:
+     * 1. Create a folder next to this file named "images".
+     * 2. Put your files inside, e.g. images/earbuds.jpg, images/tshirt.jpg, images/toycar.jpg
+     * 3. Edit the PRODUCTS array at the top of this script and change the "img" values:
+     *    img: 'images/earbuds.jpg'
+     * 4. Save and refresh the page.
+     *
+     * QUICK DEPLOY:
+     * - Upload this single index.html to GitHub Pages, Netlify, or any static host.
+     * - For GitHub Pages: create a repo, push this file, enable Pages in repo settings.
+     */
+  </script>
+</body>
+</html>
